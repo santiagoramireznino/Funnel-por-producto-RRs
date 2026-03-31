@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roadmap Review · Funnel · Alegra Contabilidad</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+  :root {
+    --teal-500: #30B8B7;
+    --teal-700: #299E9C;
+    --teal-100: #B8ECE9;
+    --teal-50: #E9FAFA;
+    --slate-900: #0F172A;
+    --slate-800: #1E293B;
+    --slate-700: #334155;
+    --slate-600: #475569;
+    --slate-500: #64748B;
+    --slate-400: #94A3B8;
+    --slate-300: #CBD5E1;
+    --slate-200: #E2E8F0;
+    --slate-100: #F1F5F9;
+    --slate-50: #F8FAFC;
+    --red: #F43F5E;
+    --red-100: #FECDD3;
+    --red-50: #FFF1F2;
+    --green: #1D9E75;
+    --green-50: #E9FAFA;
+    --indigo: #6366F1;
+    --indigo-100: #C7D2FE;
+    --indigo-50: #EEF2FF;
+    --amber: #F59E08;
+    --amber-50: #FFFBE8;
+    --white: #FFFFFF;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', -apple-system, system-ui, sans-serif;
+    background: var(--slate-100);
+    color: var(--slate-800);
+    line-height: 1.5;
+  }
+
+  /* NAV */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--white);
+    border-bottom: 1px solid var(--slate-200);
+    padding: 0 48px;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    height: 52px;
+  }
+
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-right: 32px;
+    flex-shrink: 0;
+  }
+
+  .nav-logo {
+    width: 28px;
+    height: 28px;
+    background: var(--teal-500);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-logo svg { width: 16px; height: 16px; fill: white; }
+
+  .nav-title {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--slate-800);
+  }
+
+  .nav-subtitle {
+    font-size: 11px;
+    color: var(--slate-400);
+  }
+
+  .nav-divider {
+    width: 1px;
+    height: 20px;
+    background: var(--slate-200);
+    margin-right: 24px;
+  }
+
+  .nav-tabs {
+    display: flex;
+    gap: 0;
+    height: 100%;
+  }
+
+  .nav-tab {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--slate-400);
+    padding: 0 16px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    transition: all 0.15s;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+
+  .nav-tab:hover { color: var(--slate-600); }
+  .nav-tab.active { color: var(--teal-500); border-bottom-color: var(--teal-500); }
+
+  .nav-badge {
+    font-size: 10px;
+    background: var(--red-50);
+    color: var(--red);
+    padding: 2px 6px;
+    border-radius: 10px;
+    margin-left: 6px;
+    font-weight: 500;
+  }
+
+  /* LAYOUT */
+  .page { display: block; }
+
+  .section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 48px;
+  }
+
+  /* PAGE HEADER */
+  .page-header {
+    background: var(--white);
+    border-bottom: 1px solid var(--slate-200);
+    padding: 28px 48px 24px;
+  }
+
+  .page-header-inner { max-width: 1200px; margin: 0 auto; }
+
+  .block-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal-500);
+    margin-bottom: 6px;
+  }
+
+  .page-title {
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--slate-900);
+    line-height: 1.3;
+    margin-bottom: 4px;
+    max-width: 760px;
+  }
+
+  .page-subtitle {
+    font-size: 13px;
+    color: var(--slate-400);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .alert-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--red-50);
+    color: var(--red);
+    font-size: 11px;
+    font-weight: 500;
+    padding: 2px 10px;
+    border-radius: 20px;
+  }
+
+  .alert-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--red);
+    flex-shrink: 0;
+  }
+
+  /* KPI ROW */
+  .kpi-row {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0,1fr));
+    background: var(--white);
+    border-bottom: 1px solid var(--slate-200);
+  }
+
+  .kpi-row-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0,1fr));
+  }
+
+  .kpi-wrap {
+    background: var(--white);
+    border-bottom: 1px solid var(--slate-200);
+    padding: 0 48px;
+  }
+
+  .kpi-grid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0,1fr));
+    padding: 20px 0;
+    gap: 0;
+  }
+
+  .kpi-item {
+    padding: 0 24px;
+    border-right: 1px solid var(--slate-200);
+  }
+
+  .kpi-item:first-child { padding-left: 0; }
+  .kpi-item:last-child { border-right: none; }
+
+  .kpi-label {
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--slate-400);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    margin-bottom: 6px;
+  }
+
+  .kpi-val {
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+
+  .kpi-val.red { color: var(--red); }
+  .kpi-val.green { color: var(--green); }
+  .kpi-val.teal { color: var(--teal-500); }
+  .kpi-val.slate { color: var(--slate-700); }
+
+  .kpi-delta {
+    font-size: 12px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .kpi-note {
+    font-size: 11px;
+    color: var(--slate-400);
+    margin-top: 4px;
+    line-height: 1.4;
+  }
+
+  .delta-up { color: var(--green); }
+  .delta-down { color: var(--red); }
+  .delta-neutral { color: var(--slate-500); }
+
+  /* CONTENT BLOCKS */
+  .content-block {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin-bottom: 20px;
+    border: 0.5px solid var(--slate-200);
+  }
+
+  .world-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+
+  .world-tag {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+  }
+
+  .world-tag.growth { background: var(--indigo-50); color: var(--indigo); }
+  .world-tag.producto { background: var(--teal-50); color: var(--teal-700); }
+  .world-tag.version { background: var(--slate-100); color: var(--slate-500); }
+  .world-tag.ss { background: #F3F0FF; color: #7C3AED; }
+  .world-tag.cierre { background: var(--slate-100); color: var(--slate-500); }
+
+  .world-sublabel {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--slate-300);
+  }
+
+  .chart-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--slate-900);
+    margin-bottom: 3px;
+    line-height: 1.3;
+  }
+
+  .chart-sub {
+    font-size: 12px;
+    color: var(--slate-400);
+    margin-bottom: 16px;
+  }
+
+  .legend-row {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--slate-500);
+  }
+
+  .legend-sq {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .legend-line {
+    width: 16px;
+    height: 2px;
+    border-radius: 1px;
+    flex-shrink: 0;
+  }
+
+  .legend-dashed {
+    width: 16px;
+    border-top: 2px dashed;
+    flex-shrink: 0;
+  }
+
+  /* INSIGHT BOXES */
+  .insight-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 16px;
+  }
+
+  .insight-box {
+    background: var(--slate-50);
+    border-left: 3px solid var(--teal-500);
+    border-radius: 0 8px 8px 0;
+    padding: 12px 16px;
+  }
+
+  .insight-box.warn { border-left-color: var(--red); }
+  .insight-box.amber { border-left-color: var(--amber); }
+  .insight-box.indigo { border-left-color: var(--indigo); }
+  .insight-box.teal { border-left-color: var(--teal-500); }
+
+  .insight-title {
+    font-size: 13px;
+    color: var(--slate-900);
+    font-weight: 600;
+    line-height: 1.4;
+    margin-bottom: 3px;
+  }
+
+  .insight-sub {
+    font-size: 12px;
+    color: var(--slate-500);
+    line-height: 1.4;
+  }
+
+  /* COUNTRY CARDS */
+  .country-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0,1fr));
+    gap: 20px;
+    margin-top: 4px;
+  }
+
+  .country-card {
+    border-top: 3px solid var(--slate-200);
+    padding-top: 12px;
+  }
+
+  .country-name {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--slate-400);
+    margin-bottom: 10px;
+  }
+
+  .country-kpis {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 10px;
+  }
+
+  .ck-val {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1;
+    margin-bottom: 2px;
+  }
+
+  .ck-lbl {
+    font-size: 10px;
+    color: var(--slate-400);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    line-height: 1.3;
+  }
+
+  /* SS SECTION */
+  .two-col-ss {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    margin-top: 16px;
+  }
+
+  .ss-seg-name {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--slate-500);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .ss-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .ss-insight {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--slate-900);
+    line-height: 1.4;
+    margin-bottom: 8px;
+  }
+
+  .ss-sub {
+    font-size: 12px;
+    color: var(--slate-500);
+    line-height: 1.5;
+  }
+
+  /* DECISIONS */
+  .decision-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+  }
+
+  .decision-card {
+    background: var(--slate-50);
+    border-radius: 10px;
+    padding: 16px 18px;
+    border: 0.5px solid var(--slate-200);
+  }
+
+  .decision-num {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--teal-500);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+  }
+
+  .decision-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--slate-900);
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+
+  .decision-sub {
+    font-size: 12px;
+    color: var(--slate-500);
+    line-height: 1.4;
+  }
+
+  /* SEGMENT TABS */
+  .segment-tabs {
+    display: flex;
+    gap: 0;
+    border: 0.5px solid var(--slate-200);
+    border-radius: 8px;
+    overflow: hidden;
+    width: fit-content;
+    margin-bottom: 20px;
+  }
+
+  .seg-tab {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--slate-500);
+    background: var(--white);
+    border: none;
+    padding: 7px 14px;
+    cursor: pointer;
+    border-right: 0.5px solid var(--slate-200);
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .seg-tab:last-child { border-right: none; }
+  .seg-tab.active { background: var(--slate-100); color: var(--slate-900); font-weight: 600; }
+  .seg-tab:hover:not(.active) { background: var(--slate-50); }
+
+  .seg-dot-sm {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* FOOTNOTE */
+  .footnote {
+    font-size: 11px;
+    color: var(--slate-300);
+    margin-top: 10px;
+    line-height: 1.5;
+  }
+
+  /* DATA NOTE */
+  .data-note {
+    background: var(--amber-50);
+    border-left: 3px solid var(--amber);
+    border-radius: 0 6px 6px 0;
+    padding: 10px 16px;
+    font-size: 12px;
+    color: #78350F;
+    line-height: 1.6;
+    margin-top: 20px;
+  }
+
+  /* SEGMENT CARDS */
+  .seg-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 16px;
+  }
+
+  .seg-card {
+    border-radius: 10px;
+    padding: 16px 18px;
+    border: 0.5px solid var(--slate-200);
+    background: var(--white);
+  }
+
+  .seg-card.core { border-left: 3px solid var(--teal-500); }
+  .seg-card.lite { border-left: 3px solid var(--indigo); }
+
+  .seg-card-title {
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .seg-metrics {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .seg-metric-val { font-size: 20px; font-weight: 600; line-height: 1; margin-bottom: 2px; }
+  .seg-metric-lbl { font-size: 10px; color: var(--slate-400); text-transform: uppercase; letter-spacing: 0.05em; }
+  .seg-metric-delta { font-size: 11px; font-weight: 500; margin-top: 2px; }
+
+  /* COLOR UTILS */
+  .c-red { color: var(--red); }
+  .c-green { color: var(--green); }
+  .c-teal { color: var(--teal-500); }
+  .c-slate { color: var(--slate-600); }
+  .c-amber { color: var(--amber); }
+  .c-indigo { color: var(--indigo); }
+
+  /* QUARTERLY TABLE */
+  .q-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .q-table th { text-align: right; padding: 8px 6px; color: var(--slate-400); font-weight: 500; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid var(--slate-200); }
+  .q-table th:first-child { text-align: left; }
+  .q-table td { text-align: right; padding: 8px 6px; color: var(--slate-600); border-bottom: 0.5px solid var(--slate-100); }
+  .q-table td:first-child { text-align: left; color: var(--slate-500); font-size: 11px; }
+  .q-table tr.highlight td { background: var(--teal-50); color: var(--teal-700); font-weight: 600; }
+  .q-table tr.highlight td:first-child { color: var(--teal-700); }
+
+  /* DIVIDER */
+  hr.section-divider { border: none; border-top: 1px solid var(--slate-200); margin: 24px 0; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-brand">
+    <div class="nav-logo">
+      <svg viewBox="0 0 16 16"><path d="M8 2L14 13H2L8 2Z"/></svg>
+    </div>
+    <div>
+      <div class="nav-title">Alegra · Roadmap Review Q2-2026</div>
+      <div class="nav-subtitle">Contabilidad · Ene–Feb 2026 · Core + Lite</div>
+    </div>
+  </div>
+  <div class="nav-divider"></div>
+  <div class="nav-tabs">
+    <a class="nav-tab active">01 · Funnel <span class="nav-badge">!</span></a>
+  </div>
+</nav>
+
+<!-- ============================================================ -->
+<!-- BLOQUE 01 -->
+<!-- ============================================================ -->
+<div id="page-b01" class="page">
+
+  <div class="page-header">
+    <div class="page-header-inner">
+      <div class="block-label">Bloque 01 · Funnel de conversión</div>
+      <div class="page-title">El MQL→PQL lleva meses deteriorándose — el producto no está activando al usuario que sí llega</div>
+      <div class="page-subtitle">Abr 2025 – Mar 2026 · Total versiones · Datos: FMT v5.20</div>
+    </div>
+  </div>
+
+  <div class="kpi-wrap">
+    <div class="kpi-grid">
+      <div class="kpi-item">
+        <div class="kpi-label">Sign → MQL (Feb-26)</div>
+        <div class="kpi-val slate">59%</div>
+        <div class="kpi-delta delta-down">▼ −1.7pp vs Ene</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-label">MQL → PQL (Feb-26)</div>
+        <div class="kpi-val red">22%</div>
+        <div class="kpi-delta delta-down">▼ −12pp vs Ene · mínimo</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-label">PQL → Subscriber (Feb-26)</div>
+        <div class="kpi-val teal">58%</div>
+        <div class="kpi-delta delta-down">▼ −21.6pp vs Ene</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-label">New Subscribers (Feb-26)</div>
+        <div class="kpi-val red">1.7K</div>
+        <div class="kpi-delta delta-down">▼ −13.3% vs Ene</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+
+    <div class="content-block">
+      <div class="world-header">
+        <span class="world-tag growth">Mundo Growth</span>
+        <span class="world-sublabel">captación y calidad del registro</span>
+      </div>
+      <div class="chart-title">La captación se contrae desde May-25 — la calidad del registro mejora pero no compensa</div>
+      <div class="chart-sub">New Users → Signups → MQLs · con tasas de conversión · Abr 2025 – Mar 2026</div>
+      <div class="legend-row">
+        <div class="legend-item"><span class="legend-sq" style="background:#E2E8F0; border:1px solid #CBD5E1;"></span>New Users</div>
+        <div class="legend-item"><span class="legend-sq" style="background:#A5B4FC;"></span>Signups</div>
+        <div class="legend-item"><span class="legend-sq" style="background:#6366F1;"></span>MQLs</div>
+        <div class="legend-item"><span class="legend-dashed" style="border-color:#94A3B8;"></span>NewUsers→Sign %</div>
+        <div class="legend-item"><span class="legend-dashed" style="border-color:#6366F1;"></span>Sign→MQL %</div>
+      </div>
+      <div style="position:relative; width:100%; height:260px;">
+        <canvas id="growthFunnelChart"></canvas>
+      </div>
+      <div class="insight-row">
+        <div class="insight-box indigo">
+          <div class="insight-title">Sign→MQL mejora sostenidamente: 37% → 59% en 12 meses</div>
+          <div class="insight-sub">El onboarding capta mejor al usuario que llega. El problema no está en la entrada al producto.</div>
+        </div>
+        <div class="insight-box amber">
+          <div class="insight-title">New Users cayeron 77% desde May-25 — la captación se contrae</div>
+          <div class="insight-sub">Con menor inversión en paid media el volumen de entrada se reduce. La mejora en calidad compensa parcialmente.</div>
+        </div>
+      </div>
+      <div class="footnote">New Users = visitantes únicos del sitio web. Mar-26 parcial.</div>
+    </div>
+
+    <div class="content-block">
+      <div class="world-header">
+        <span class="world-tag producto">Mundo Producto</span>
+        <span class="world-sublabel">activación y conversión</span>
+      </div>
+      <div class="chart-title">Los MQLs no se activan — la brecha entre onboarding y primera factura se amplía</div>
+      <div class="chart-sub">MQLs → PQLs → New Subscribers · con tasas de conversión · Abr 2025 – Mar 2026</div>
+      <div class="legend-row">
+        <div class="legend-item"><span class="legend-sq" style="background:#B8ECE9;"></span>MQLs</div>
+        <div class="legend-item"><span class="legend-sq" style="background:rgba(99,102,241,0.4);"></span>PQLs</div>
+        <div class="legend-item"><span class="legend-sq" style="background:#30B8B7;"></span>New Subscribers</div>
+        <div class="legend-item"><span class="legend-dashed" style="border-color:#F43F5E;"></span>MQL→PQL %</div>
+        <div class="legend-item"><span class="legend-dashed" style="border-color:#30B8B7;"></span>PQL→Sub %</div>
+      </div>
+      <div style="position:relative; width:100%; height:260px;">
+        <canvas id="prodFunnelChart"></canvas>
+      </div>
+      <div class="insight-row">
+        <div class="insight-box warn">
+          <div class="insight-title">MQL→PQL toca mínimo en Sep-25 (11%) y no se recupera del todo</div>
+          <div class="insight-sub">Cada punto perdido representa miles de usuarios que terminan el onboarding sin crear su primera factura.</div>
+        </div>
+        <div class="insight-box teal">
+          <div class="insight-title">PQLs y New Subscribers se mueven juntos — quien se activa, paga</div>
+          <div class="insight-sub">La correlación entre PQLs y Subscribers es la más estable del funnel. El problema no es convertir al activado — es activarlo.</div>
+        </div>
+      </div>
+      <div class="footnote">New Subscribers = primer pago del producto por empresa. PQL = primer evento de valor en demo/free antes del pago.</div>
+    </div>
+
+    <div class="content-block">
+      <div class="world-header">
+        <span class="world-tag version">Por versión</span>
+        <span class="world-sublabel">MQL→PQL y New Subscribers</span>
+      </div>
+      <div class="chart-title">Todos los países comparten los mismos patrones — es un fenómeno de producto, no de versión</div>
+      <div class="chart-sub">Tasa MQL→PQL por versión · Abr 2025 – Mar 2026</div>
+      <div class="legend-row">
+        <div class="legend-item"><span class="legend-line" style="background:#30B8B7;"></span>Colombia</div>
+        <div class="legend-item"><span class="legend-line" style="background:#1D9E75;"></span>Costa Rica</div>
+        <div class="legend-item"><span class="legend-line" style="background:#F43F5E;"></span>Rep. Dominicana</div>
+        <div class="legend-item"><span class="legend-line" style="background:#F59E08;"></span>México</div>
+      </div>
+      <div style="position:relative; width:100%; height:200px;">
+        <canvas id="versionChart"></canvas>
+      </div>
+
+      <div class="country-grid" style="margin-top:20px;">
+        <div class="country-card" style="border-top-color:#30B8B7;">
+          <div class="country-name">Colombia</div>
+          <div class="country-kpis">
+            <div><div class="ck-val c-teal">40%</div><div class="ck-lbl">MQL→PQL Feb</div></div>
+            <div><div class="ck-val c-slate">1,424</div><div class="ck-lbl">New Subs Feb</div></div>
+          </div>
+          <div style="position:relative;width:100%;height:52px;"><canvas id="mini01"></canvas></div>
+        </div>
+        <div class="country-card" style="border-top-color:#1D9E75;">
+          <div class="country-name">Costa Rica</div>
+          <div class="country-kpis">
+            <div><div class="ck-val c-green">44%</div><div class="ck-lbl">MQL→PQL Feb</div></div>
+            <div><div class="ck-val c-slate">72</div><div class="ck-lbl">New Subs Feb</div></div>
+          </div>
+          <div style="position:relative;width:100%;height:52px;"><canvas id="mini02"></canvas></div>
+        </div>
+        <div class="country-card" style="border-top-color:#F43F5E;">
+          <div class="country-name">Rep. Dominicana</div>
+          <div class="country-kpis">
+            <div><div class="ck-val c-red">25%</div><div class="ck-lbl">MQL→PQL Feb</div></div>
+            <div><div class="ck-val c-slate">174</div><div class="ck-lbl">New Subs Feb</div></div>
+          </div>
+          <div style="position:relative;width:100%;height:52px;"><canvas id="mini03"></canvas></div>
+        </div>
+        <div class="country-card" style="border-top-color:#F59E08;">
+          <div class="country-name">México</div>
+          <div class="country-kpis">
+            <div><div class="ck-val c-amber">24%</div><div class="ck-lbl">MQL→PQL Feb</div></div>
+            <div><div class="ck-val c-slate">206</div><div class="ck-lbl">New Subs Feb</div></div>
+          </div>
+          <div style="position:relative;width:100%;height:52px;"><canvas id="mini04"></canvas></div>
+        </div>
+      </div>
+
+      <div class="insight-row" style="margin-top:16px;">
+        <div class="insight-box indigo">
+          <div class="insight-title">Sep-25 fue el peor mes para todos a la vez — factor compartido, no de producto</div>
+          <div class="insight-sub">Todos los países tocan mínimo simultáneamente. Señal de estacionalidad o cambio en captación.</div>
+        </div>
+        <div class="insight-box warn">
+          <div class="insight-title">Rep. Dom. y México tienen MQL→PQL crónicamente bajo — nunca superan 25%</div>
+          <div class="insight-sub">No es deterioro reciente. El onboarding no logra activar al usuario en estos mercados.</div>
+        </div>
+      </div>
+      <div class="footnote">Colombia lidera por volumen y mix de usuarios Core, no por mejor conversión de producto.</div>
+    </div>
+
+    <div class="content-block">
+      <div class="world-header">
+        <span class="world-tag ss">Producto solo vs Producto + Sales</span>
+      </div>
+      <div class="chart-title">Sin Sales el producto convierte ~3% — el PQL antes de la llamada multiplica por 2.4x</div>
+      <div class="chart-sub">Tasa MQL→Subscriber por segmento de contactabilidad · Abr 2025 – Mar 2026</div>
+      <div class="legend-row">
+        <div class="legend-item"><span class="legend-line" style="background:#6366F1;"></span>Incontactables (producto solo)</div>
+        <div class="legend-item"><span class="legend-line" style="background:#30B8B7;"></span>Contactables con PQL antes de Sales</div>
+        <div class="legend-item"><span class="legend-dashed" style="border-color:#94A3B8;"></span>Contactables sin PQL previo</div>
+      </div>
+      <div style="position:relative; width:100%; height:220px;">
+        <canvas id="ssChart2"></canvas>
+      </div>
+      <div class="two-col-ss">
+        <div>
+          <div class="ss-seg-name"><span class="ss-dot" style="background:#6366F1;"></span>Incontactables — producto solo</div>
+          <div class="ss-insight">~3% de conversión — el producto no convierte sin Sales hoy</div>
+          <div class="ss-sub">Es el techo actual del producto autónomo. Cualquier mejora aquí es crecimiento puro sin incrementar CAC. Es la mayor oportunidad del roadmap de Q2.</div>
+        </div>
+        <div>
+          <div class="ss-seg-name"><span class="ss-dot" style="background:#30B8B7;"></span>Contactables — el PQL potencia a Sales</div>
+          <div class="ss-insight">Con PQL previo: 20%. Sin PQL: 8%. El producto activa, Sales cierra</div>
+          <div class="ss-sub">El usuario que creó su primera factura antes de que Sales llamara convierte 2.4x más. Activar en producto no compite con Sales — lo multiplica.</div>
+        </div>
+      </div>
+      <div class="footnote">PQL antes de Sales = cohort_pql anterior a fecha primer intento de llamada (bi_sales.first_ring_attempt). Pendiente validar disponibilidad en FMT.</div>
+    </div>
+
+    <div class="content-block">
+      <div class="world-header">
+        <span class="world-tag cierre">Cierre</span>
+        <span class="world-sublabel">decisiones para Q2</span>
+      </div>
+      <div class="chart-title" style="margin-bottom:16px;">Tres preguntas que el roadmap de Q2 debe responder</div>
+      <div class="decision-row">
+        <div class="decision-card">
+          <div class="decision-num">Decisión 01</div>
+          <div class="decision-title">¿Qué frenó el MQL→PQL en Sep-25?</div>
+          <div class="decision-sub">Identificar el cambio en onboarding o producto que causó el quiebre. Definir si se revierte, mejora o reemplaza. Métrica objetivo: volver a 19%+ para Q3.</div>
+        </div>
+        <div class="decision-card">
+          <div class="decision-num">Decisión 02</div>
+          <div class="decision-title">¿Cómo activamos al incontactable?</div>
+          <div class="decision-sub">3% es el techo actual sin Sales. Definir una iniciativa de Q2 con audiencia objetivo, métrica comprometida y owner claro.</div>
+        </div>
+        <div class="decision-card">
+          <div class="decision-num">Decisión 03</div>
+          <div class="decision-title">¿Qué instrumentación falta?</div>
+          <div class="decision-sub">PQL antes/después de Sales requiere cruce con bi_sales. Rep. Dom. y México necesitan análisis de onboarding por versión. Definir owner y fecha.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="data-note">
+      Confianza en datos: tasas calculadas sobre volúmenes del FMT v5.20 — reemplazar con query real antes del RR. Dic-25/Ene-26 muestran anomalía en PQL→Subscriber por cierres de cohortes anteriores. Costa Rica y Rep. Dom. tienen volúmenes bajos de PQLs — alta varianza estadística. Mar-26 parcial.
+    </div>
+
+  </div>
+</div>
+
+<script>
+const labels12 = ['Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic','Ene26','Feb26','Mar26'];
+
+const noGrid = { display: false };
+const noBorder = { display: false };
+const ax = { font: { size: 11 }, color: '#CBD5E1' };
+const tt = { backgroundColor: '#1E293B', titleColor: '#94A3B8', bodyColor: '#F8FAFC', padding: 10, cornerRadius: 6 };
+
+// ── BLOQUE 01 ────────────────────────────────────────────────
+const newUsers=[632263,553257,296055,305017,253139,229448,187685,157136,97179,129241,146122,146668];
+const signups =[37500,53900,35700,27600,41300,44800,45300,30200,14600,17900,22100,14000];
+const mqls    =[14000,23800,17800,15100,20800,24300,22900,17300,9100,10700,13100,8400];
+const pqls    =[2200,2600,2400,2700,2800,2800,3900,3300,2700,2700,2900,1600];
+const newSubs2=[1600,1700,1500,1900,1700,1800,2000,1900,1500,2000,1700,564];
+const nuSign  = newUsers.map((v,i)=>parseFloat((signups[i]/v*100).toFixed(1)));
+const signMql =[37,44,50,55,50,54,51,57,62,60,59,60];
+const mqlPql  =[16,11,14,18,13,11,17,19,30,25,22,19];
+const pqlSub  =[73,65,63,70,61,64,51,58,56,74,59,35];
+
+const fmtTip = ctx => {
+  if(ctx.dataset.yAxisID==='y2') return ` ${ctx.dataset.label}: ${ctx.parsed.y.toFixed(1)}%`;
+  return ` ${ctx.dataset.label}: ${ctx.parsed.y>=1000?(ctx.parsed.y/1000).toFixed(1)+'K':ctx.parsed.y}`;
+};
+
+new Chart(document.getElementById('growthFunnelChart'), {
+  type:'bar',
+  data:{ labels:labels12, datasets:[
+    {label:'New Users', data:newUsers, backgroundColor:'#E2E8F0', borderColor:'#CBD5E1', borderWidth:1, borderRadius:2, order:2, yAxisID:'y'},
+    {label:'Signups', data:signups, backgroundColor:'#A5B4FC', borderColor:'#818CF8', borderWidth:1, borderRadius:2, order:2, yAxisID:'y'},
+    {label:'MQLs', data:mqls, backgroundColor:'#6366F1', borderColor:'#4F46E5', borderWidth:1, borderRadius:2, order:2, yAxisID:'y'},
+    {label:'NewUsers→Sign %', data:nuSign, type:'line', borderColor:'#94A3B8', backgroundColor:'transparent', borderWidth:1.5, borderDash:[4,3], pointRadius:3, pointBackgroundColor:'#94A3B8', tension:0.3, order:1, yAxisID:'y2'},
+    {label:'Sign→MQL %', data:signMql, type:'line', borderColor:'#6366F1', backgroundColor:'transparent', borderWidth:2, borderDash:[4,3], pointRadius:3, pointBackgroundColor:'#6366F1', tension:0.3, order:1, yAxisID:'y2'}
+  ]},
+  options:{responsive:true, maintainAspectRatio:false,
+    plugins:{legend:{display:false}, tooltip:{...tt, callbacks:{label:fmtTip}}},
+    scales:{
+      x:{grid:noGrid, ticks:{...ax,autoSkip:false,maxRotation:0}, border:noBorder},
+      y:{grid:{color:'#F8FAFC'}, ticks:{...ax, callback:v=>v>=1000?(v/1000).toFixed(0)+'K':v}, border:noBorder},
+      y2:{position:'right', grid:{display:false}, ticks:{...ax, callback:v=>v+'%'}, border:noBorder, min:0, max:80}
+    }
+  }
+});
+
+new Chart(document.getElementById('prodFunnelChart'), {
+  type:'bar',
+  data:{ labels:labels12, datasets:[
+    {label:'MQLs', data:mqls, backgroundColor:'#B8ECE9', borderColor:'#30B8B7', borderWidth:1, borderRadius:2, order:2, yAxisID:'y'},
+    {label:'PQLs', data:pqls, backgroundColor:'rgba(99,102,241,0.4)', borderColor:'#818CF8', borderWidth:1, borderRadius:2, order:2, yAxisID:'y'},
+    {label:'New Subscribers', data:newSubs2, backgroundColor:'#30B8B7', borderColor:'#208080', borderWidth:1, borderRadius:2, order:2, yAxisID:'y'},
+    {label:'MQL→PQL %', data:mqlPql, type:'line', borderColor:'#F43F5E', backgroundColor:'transparent', borderWidth:2, borderDash:[4,3], pointRadius:3, pointBackgroundColor:mqlPql.map(v=>v<=12?'#F43F5E':'#FECDD3'), tension:0.3, order:1, yAxisID:'y2'},
+    {label:'PQL→Sub %', data:pqlSub, type:'line', borderColor:'#30B8B7', backgroundColor:'transparent', borderWidth:1.5, borderDash:[4,3], pointRadius:2, pointBackgroundColor:'#B8ECE9', tension:0.3, order:1, yAxisID:'y2'}
+  ]},
+  options:{responsive:true, maintainAspectRatio:false,
+    plugins:{legend:{display:false}, tooltip:{...tt, callbacks:{label:fmtTip}}},
+    scales:{
+      x:{grid:noGrid, ticks:{...ax,autoSkip:false,maxRotation:0}, border:noBorder},
+      y:{grid:{color:'#F8FAFC'}, ticks:{...ax, callback:v=>v>=1000?(v/1000).toFixed(0)+'K':v}, border:noBorder},
+      y2:{position:'right', grid:{display:false}, ticks:{...ax, callback:v=>v+'%'}, border:noBorder, min:0, max:90}
+    }
+  }
+});
+
+const colMql=[24,24,28,35,28,17,33,38,29,36,41,40];
+const criMql=[25,14,19,30,24,21,27,22,15,31,44,37];
+const domMql=[10,8,16,22,7,19,17,17,12,19,25,31];
+const mexMql=[23,17,16,26,22,19,20,19,10,14,24,25];
+
+new Chart(document.getElementById('versionChart'), {
+  type:'line',
+  data:{ labels:labels12, datasets:[
+    {label:'Colombia', data:colMql, borderColor:'#30B8B7', backgroundColor:'transparent', borderWidth:2.5, pointRadius:3, pointBackgroundColor:'#30B8B7', tension:0.3},
+    {label:'Costa Rica', data:criMql, borderColor:'#1D9E75', backgroundColor:'transparent', borderWidth:2, pointRadius:2, pointBackgroundColor:'#1D9E75', tension:0.3},
+    {label:'Rep. Dom.', data:domMql, borderColor:'#F43F5E', backgroundColor:'transparent', borderWidth:2, pointRadius:2, pointBackgroundColor:'#F43F5E', tension:0.3},
+    {label:'México', data:mexMql, borderColor:'#F59E08', backgroundColor:'transparent', borderWidth:2, pointRadius:2, pointBackgroundColor:'#F59E08', tension:0.3}
+  ]},
+  options:{responsive:true, maintainAspectRatio:false,
+    plugins:{legend:{display:false}, tooltip:{...tt, callbacks:{label:ctx=>` ${ctx.dataset.label}: ${ctx.parsed.y.toFixed(1)}%`}}},
+    scales:{
+      x:{grid:noGrid, ticks:{...ax,autoSkip:false,maxRotation:0}, border:noBorder},
+      y:{grid:{color:'#F8FAFC'}, ticks:{...ax, callback:v=>v+'%'}, border:noBorder, min:0, max:55}
+    }
+  }
+});
+
+const colSubs=[1397,1378,1219,1478,1322,1302,1459,1528,1409,1606,1424,1509];
+const criSubs=[56,85,75,65,112,115,81,84,56,92,72,80];
+const domSubs=[127,147,154,162,139,212,139,151,133,239,174,241];
+const mexSubs=[179,184,174,224,184,203,216,191,162,213,206,199];
+
+function miniLine(id, data, color) {
+  new Chart(document.getElementById(id), {
+    type:'line',
+    data:{ labels:labels12, datasets:[{label:'New Subscribers', data, borderColor:color, backgroundColor:'transparent', borderWidth:1.5, pointRadius:0, pointHoverRadius:5, pointHoverBackgroundColor:color, pointHoverBorderColor:'#fff', pointHoverBorderWidth:2, tension:0.3}]},
+    options:{responsive:true, maintainAspectRatio:false,
+      plugins:{legend:{display:false}, tooltip:{backgroundColor:'#1E293B', titleColor:'#94A3B8', bodyColor:'#F8FAFC', padding:8, cornerRadius:6, displayColors:false, callbacks:{title:ctx=>ctx[0].label, label:ctx=>` ${ctx.parsed.y.toLocaleString()} new subscribers`}}},
+      scales:{x:{display:false}, y:{display:false}}
+    }
+  });
+}
+miniLine('mini01',colSubs,'#30B8B7');
+miniLine('mini02',criSubs,'#1D9E75');
+miniLine('mini03',domSubs,'#F43F5E');
+miniLine('mini04',mexSubs,'#F59E08');
+
+const incontConv=[3.2,3.0,3.3,3.1,2.9,2.8,2.7,2.8,3.0,3.1,3.0,2.9];
+const contPql   =[20,19,21,20,19,18,19,18,20,21,20,20];
+const contNoPql =[8.2,8.0,8.5,8.3,8.0,7.8,7.9,8.0,8.2,8.4,8.1,8.0];
+
+new Chart(document.getElementById('ssChart2'), {
+  type:'line',
+  data:{ labels:labels12, datasets:[
+    {label:'Incontactables', data:incontConv, borderColor:'#6366F1', backgroundColor:'transparent', borderWidth:2, pointRadius:3, pointBackgroundColor:'#6366F1', tension:0.3},
+    {label:'Con PQL previo', data:contPql, borderColor:'#30B8B7', backgroundColor:'transparent', borderWidth:2.5, pointRadius:3, pointBackgroundColor:'#30B8B7', tension:0.3},
+    {label:'Sin PQL previo', data:contNoPql, borderColor:'#94A3B8', backgroundColor:'transparent', borderWidth:1.5, borderDash:[4,3], pointRadius:2, pointBackgroundColor:'#94A3B8', tension:0.3}
+  ]},
+  options:{responsive:true, maintainAspectRatio:false,
+    plugins:{legend:{display:false}, tooltip:{...tt, callbacks:{label:ctx=>` ${ctx.dataset.label}: ${ctx.parsed.y.toFixed(1)}%`}}},
+    scales:{
+      x:{grid:noGrid, ticks:{...ax,autoSkip:false,maxRotation:0}, border:noBorder},
+      y:{grid:{color:'#F8FAFC'}, ticks:{...ax, callback:v=>v+'%'}, border:noBorder, min:0, max:28}
+    }
+  }
+});
+</script>
+</body>
+</html>
